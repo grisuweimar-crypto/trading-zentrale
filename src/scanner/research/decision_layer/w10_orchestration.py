@@ -67,6 +67,14 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _archive_digest(path: Path) -> str:
+    from .evidence_archive import EvidenceArchiveError, archive_sha256
+    try:
+        return archive_sha256(path)
+    except (OSError, EvidenceArchiveError) as exc:
+        raise W10OrchestrationError(f"artifact_missing_or_invalid:{path}") from exc
+
+
 def _load_object(path: Path) -> dict[str, object]:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
@@ -346,7 +354,7 @@ def seal_final_7a(manifest: Mapping[str, object], *, packet_set_path: Path, arch
         "available_from": _iso(sealed),
         "availability_source": "w10_runtime_recorded_after_archive_write",
         "artifact_path": str(archive_path),
-        "artifact_sha256": _sha256(archive_path),
+        "artifact_sha256": _archive_digest(archive_path),
         "snapshot_identity_state": "inherits_final_7a",
     }
     out["status"] = "sealed"

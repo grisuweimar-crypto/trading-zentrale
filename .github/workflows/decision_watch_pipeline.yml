@@ -43,6 +43,8 @@ on:
       - 'tests/test_decision_depot_watch_orchestration.py'
       - 'tests/test_w6_elliott_6h_to_7f.py'
       - 'tests/test_w10_snapshot_orchestration.py'
+      - 'src/scanner/research/decision_layer/evidence_archive.py'
+      - 'tests/test_decision_evidence_archive_7b.py'
 
 permissions:
   contents: read
@@ -440,8 +442,17 @@ jobs:
           git rm -f --ignore-unmatch artifacts/research/decision_evidence_7a.jsonl
           git add \
             artifacts/research/current_decision_packets_7a.json \
-            artifacts/research/decision_evidence_7a.jsonl.gz \
             artifacts/research/decision_snapshot_w10.json
+          # Store the logical gzip archive as bounded, checksummed Git objects.
+          archive=artifacts/research/decision_evidence_7a.jsonl.gz
+          if [[ -f "$archive" ]]; then
+            git add -- "$archive"
+          else
+            git rm --ignore-unmatch -- "$archive"
+          fi
+          if [[ -d "$archive.parts" ]]; then
+            git add -A -- "$archive.parts"
+          fi
           if ! git diff --cached --quiet; then
             git commit -m '🧭 Finalize Decision Watch evidence [skip ci]'
             git push origin HEAD:main

@@ -11,6 +11,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 import gzip
+from hashlib import sha256
 import json
 from typing import Mapping, Sequence
 
@@ -112,17 +113,112 @@ def validate_archive_packets(
     return normalized, metadata
 
 
+# Keep individual Git objects comfortably below GitHub's 100 MiB limit.
+ARCHIVE_SHARD_THRESHOLD = 64 * 1024 * 1024
+ARCHIVE_SHARD_SIZE = 32 * 1024 * 1024
+ARCHIVE_SHARD_SCHEMA = "decision_evidence_archive_byte_shards_v1"
+
+
+def _parts_dir(path: Path) -> Path:
+    return path.with_name(path.name + ".parts")
+
+
+def _archive_exists(path: Path) -> bool:
+    return path.exists() or _parts_dir(path).exists()
+
+
+def _archive_chunks(path: Path):
+    """Yield exact logical archive bytes, checking every shard and aggregate hash."""
+    parts = _parts_dir(path)
+    if not parts.exists():
+        with path.open("rb") as stream:
+            yield from iter(lambda: stream.read(1024 * 1024), b"")
+        return
+    if path.exists():
+        raise EvidenceArchiveError("ambiguous_single_and_sharded_archive")
+    try:
+        manifest = json.loads((parts / "manifest.json").read_text(encoding="utf-8"))
+        if manifest["schema_version"] != ARCHIVE_SHARD_SCHEMA:
+            raise ValueError("schema")
+        entries = manifest["parts"]
+        if not isinstance(entries, list) or not entries:
+            raise ValueError("parts")
+        digest = sha256()
+        size = 0
+        seen = set()
+        for entry in entries:
+            expected = entry["sha256"]
+            name = entry["file"]
+            if name != expected + ".bin" or len(expected) != 64 or any(c not in "0123456789abcdef" for c in expected):
+                raise ValueError("part name")
+            data = (parts / name).read_bytes()
+            if len(data) != entry["size_bytes"] or not data or sha256(data).hexdigest() != expected:
+                raise ValueError("part digest")
+            seen.add(name)
+            size += len(data)
+            digest.update(data)
+            yield data
+        if size != manifest["size_bytes"] or digest.hexdigest() != manifest["sha256"]:
+            raise ValueError("archive digest")
+        if {p.name for p in parts.glob("*.bin")} != seen:
+            raise ValueError("unexpected archive parts")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise EvidenceArchiveError("evidence_archive_shard_integrity_invalid") from exc
+
+
+def archive_sha256(path: str | Path) -> str:
+    """Hash the original compressed byte stream, independent of Git transport."""
+    digest = sha256()
+    for data in _archive_chunks(Path(path)):
+        digest.update(data)
+    return digest.hexdigest()
+
+
+def _write_gzip_archive(target: Path, data: bytes) -> None:
+    parts = _parts_dir(target)
+    if len(data) < ARCHIVE_SHARD_THRESHOLD and not parts.exists():
+        target.write_bytes(data)
+        return
+    parts.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for start in range(0, len(data), ARCHIVE_SHARD_SIZE):
+        chunk = data[start:start + ARCHIVE_SHARD_SIZE]
+        digest = sha256(chunk).hexdigest()
+        name = digest + ".bin"
+        dest = parts / name
+        if not dest.exists() or sha256(dest.read_bytes()).hexdigest() != digest:
+            dest.write_bytes(chunk)
+        entries.append({"file": name, "size_bytes": len(chunk), "sha256": digest})
+    manifest = {
+        "schema_version": ARCHIVE_SHARD_SCHEMA,
+        "size_bytes": len(data),
+        "sha256": sha256(data).hexdigest(),
+        "parts": entries,
+    }
+    temporary = parts / "manifest.tmp"
+    temporary.write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(parts / "manifest.json")
+    keep = {entry["file"] for entry in entries}
+    for stale in parts.glob("*.bin"):
+        if stale.name not in keep:
+            stale.unlink()
+    if target.exists():
+        target.unlink()
+    if archive_sha256(target) != manifest["sha256"]:
+        raise EvidenceArchiveError("evidence_archive_shard_roundtrip_failed")
+
+
 def _archive_text(path: Path) -> tuple[str, Path]:
     source = path
-    if not source.exists() and source.suffix == ".gz":
-        legacy = source.with_suffix("")
-        if legacy.exists():
-            source = legacy
-    if not source.exists():
+    if not _archive_exists(source):
+        alternate = source.with_suffix("") if source.suffix == ".gz" else source.with_name(source.name + ".gz")
+        if _archive_exists(alternate):
+            source = alternate
+    if not _archive_exists(source):
         raise FileNotFoundError(source)
     if source.suffix == ".gz":
         try:
-            return gzip.decompress(source.read_bytes()).decode("utf-8"), source
+            return gzip.decompress(b"".join(_archive_chunks(source))).decode("utf-8"), source
         except (OSError, UnicodeDecodeError) as exc:
             raise EvidenceArchiveError("evidence_archive_gzip_invalid") from exc
     return source.read_text(encoding="utf-8"), source
@@ -193,7 +289,7 @@ def write_normalized_archive(
     lines = [json.dumps(packet, sort_keys=True, separators=(",", ":"), ensure_ascii=True) for packet in normalized]
     raw = (("\n".join(lines) + "\n") if lines else "").encode("utf-8")
     if target.suffix == ".gz":
-        target.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))
+        _write_gzip_archive(target, gzip.compress(raw, compresslevel=9, mtime=0))
         metadata["archive_compressed"] = True
     else:
         target.write_bytes(raw)

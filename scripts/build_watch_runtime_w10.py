@@ -8,7 +8,7 @@ from pathlib import Path
 from time import perf_counter
 
 from scanner.research.decision_layer.current_evidence import DEFAULT_ARCHIVE
-from scanner.research.decision_layer.evidence_archive import load_evidence_archive
+from scanner.research.decision_layer.evidence_archive import archive_sha256, load_evidence_archive
 from scanner.research.decision_layer.public_long_reference import (
     build_public_long_reference,
     public_long_reference_csv,
@@ -77,6 +77,8 @@ def main() -> int:
     daily = _load(daily_path)
     elliott_6h_source = _load(elliott_source_path) if elliott_source_path is not None else None
     progress("load_archive_start")
+    if archive_sha256(archive_path) != w10["stages"]["phase7a_archive"]["artifact_sha256"]:
+        raise ValueError("watch_runtime_original_archive_digest_mismatch")
     packets, archive_metadata = load_evidence_archive(archive_path, missing_ok=False)
     progress("load_archive_done")
     manifest, shards = build_watch_runtime(

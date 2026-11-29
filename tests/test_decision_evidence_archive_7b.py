@@ -120,3 +120,26 @@ def test_gzip_path_migrates_from_legacy_jsonl_when_missing(tmp_path):
     assert loaded["archive_source_path"] == str(legacy)
     assert loaded["archive_compressed"] is False
     assert packets[0]["source_snapshot_id"] == "snap-1"
+
+
+def test_sharded_archive_preserves_exact_bytes_and_rejects_corruption(tmp_path, monkeypatch):
+    from hashlib import sha256
+    import scanner.research.decision_layer.evidence_archive as archive
+    path = tmp_path / "archive.jsonl.gz"
+    packet = _selection_packet()
+    archive.write_normalized_archive(path, [packet])
+    original = path.read_bytes()
+    monkeypatch.setattr(archive, "ARCHIVE_SHARD_THRESHOLD", 1)
+    monkeypatch.setattr(archive, "ARCHIVE_SHARD_SIZE", 32)
+    archive.write_normalized_archive(path, [packet])
+    parts = path.with_name(path.name + ".parts")
+    assert not path.exists()
+    assert len(list(parts.glob("*.bin"))) > 1
+    assert archive.archive_sha256(path) == sha256(original).hexdigest()
+    assert archive.load_evidence_archive(path, missing_ok=False)[1]["packet_count"] == 1
+    archive.write_normalized_archive(path, [packet])
+    assert archive.archive_sha256(path) == sha256(original).hexdigest()
+    shard = next(parts.glob("*.bin"))
+    shard.write_bytes(b"corrupt")
+    with pytest.raises(archive.EvidenceArchiveError, match="shard_integrity"):
+        archive.load_evidence_archive(path, missing_ok=False)
