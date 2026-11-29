@@ -49,7 +49,11 @@ def test_uec_real_snapshot_consistent_across_layers():
     assert len(rows) == 1
     row = rows[0]
     assert row["snapshot_id"] == snap
-    assert row["score_status"] == "OK"
+    # A valid closed-bar evaluation is not required to be bullish.
+    # AVOID is the normal equity exclusion state, not a data quality failure.
+    assert row["score_status"] in {"OK", "AVOID"}
+    if row["score_status"] == "AVOID":
+        assert float(row["score"]) == 0
     assert row["cycle_quality"] == "VALID"
     assert row["cycle_quality_reason"] == "COMPLETED_DAILY_BARS"
     assert date.fromisoformat(row["cycle_last_bar"]) <= date.fromisoformat(daily["as_of"])

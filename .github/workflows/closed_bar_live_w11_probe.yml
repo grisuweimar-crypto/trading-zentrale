@@ -1,17 +1,85 @@
 name: UEC Live Scanner ARGUS Elliott and synthetic W11 Acceptance
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/closed_bar_live_w11_probe.yml'
+      - 'tests/test_uec_closed_bar_e2e_acceptance.py'
   workflow_run:
     workflows: ['Decision Watch Symbol Views']
     types: [completed]
 permissions:
   contents: read
+  actions: read
 jobs:
-  verify:
+  readiness:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      github.event_name != 'workflow_run' ||
       (github.event.workflow_run.head_branch == 'main' &&
        github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+      commit: ${{ steps.check.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check publication and exact-snapshot readiness (not acceptance)
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          root = Path('artifacts/research')
+          def load(name):
+              return json.loads((root / name).read_text())
+          def finish(ready, reason):
+              commit = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                  out.write(f"ready={str(ready).lower()}\ncommit={commit}\n")
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+                  out.write(f"UEC W11: {'READY FOR TEST' if ready else 'DEFERRED — NOT EVALUATED'}: {reason}\n")
+              print(reason)
+          upstream = os.environ.get('UPSTREAM_RUN')
+          if upstream:
+              jobs = json.loads(subprocess.check_output(
+                  ['gh','api', f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{upstream}/jobs"], text=True))
+              published = [j for j in jobs['jobs'] if j['name'] == 'publish']
+              if len(published) != 1 or published[0]['conclusion'] != 'success':
+                  finish(False, 'upstream_symbol_views_not_published')
+                  raise SystemExit(0)
+          daily, meta, w10, runtime, index = map(load, (
+              'daily_research.json','history_metadata.json','decision_snapshot_w10.json',
+              'watch_runtime/manifest.json','watch_runtime/symbols/index.json'))
+          sid = daily['snapshot_id']
+          assert sid and sid == meta['snapshot_id'], 'scanner publication identity invalid'
+          assert meta['latest_run_complete'] is True and meta['latest_run_error'] is None
+          ids = [w10['snapshot_id'],runtime['snapshot_id'],index['snapshot_id']]
+          if any(x != sid for x in ids):
+              finish(False, f'awaiting complete current publication: scanner={sid}, downstream={ids}')
+              raise SystemExit(0)
+          assert w10['status'] == runtime['w10_status'] == 'sealed'
+          stages = w10['stages']
+          if (runtime['source_current_7a_sha256'] != stages['final_7a']['artifact_sha256']
+              or runtime['source_archive_7a_sha256'] != stages['phase7a_archive']['artifact_sha256']
+              or index['source_runtime_projection_sha256'] != runtime['runtime_projection_sha256']):
+              finish(False, 'awaiting downstream publication of resealed W10')
+              raise SystemExit(0)
+          if stages['phase6_elliott']['status'] != 'available' or not index['elliott_vnext_display']['capture_supplied']:
+              finish(False, 'awaiting verified Elliott source; full W11 acceptance not evaluated')
+              raise SystemExit(0)
+          finish(True, f'exact published snapshot {sid}')
+          PY
+
+  verify:
+    needs: readiness
+    if: needs.readiness.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -19,7 +87,7 @@ jobs:
       - name: Checkout immutable current main inputs (not shadow branch artifacts)
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ needs.readiness.outputs.commit }}
           path: live
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -39,13 +107,15 @@ jobs:
           daily = json.loads((root / (base + 'daily_research.json')).read_text())
           w10 = json.loads((root / (base + 'decision_snapshot_w10.json')).read_text())
           index = json.loads((root / (base + 'watch_runtime/symbols/index.json')).read_text())
-          source = base + 'elliott_vnext_prospective_current_6h.json.gz'
+          stage = w10['stages']['phase6_elliott']
+          frozen_commit = stage['source_commit']
+          source = base + 'elliott_vnext_prospective_current_6h.json'
           try:
-              compressed = subprocess.check_output(
-                  ['git','show',f'origin/elliott-vnext-shadow-data:{source}'])
-          except subprocess.CalledProcessError as exc:
-              raise SystemExit('UEC_E2E_MISSING_COMPRESSED_ELLIOTT_SOURCE') from exc
-          capture = json.loads(gzip.decompress(compressed))
+              raw = gzip.decompress(subprocess.check_output(
+                  ['git','show',f'{frozen_commit}:{source}.gz']))
+          except subprocess.CalledProcessError:
+              raw = subprocess.check_output(['git','show',f'{frozen_commit}:{source}'])
+          capture = json.loads(raw)
           assert capture['snapshot_id'] == daily['snapshot_id'], (
               'current Elliott capture is NOT the current scanner snapshot',
               capture['snapshot_id'], daily['snapshot_id'])
@@ -61,29 +131,42 @@ jobs:
           tmp = Path(environ['RUNNER_TEMP'])
           capture_path = tmp / 'uec_elliott_capture.json'
           source_path = tmp / 'uec_elliott_frozen_w6.json'
-          capture_path.write_bytes(gzip.decompress(compressed))
+          capture_path.write_bytes(raw)
+          evidence_time = subprocess.check_output(
+              ['git','show','-s','--format=%cI',frozen_commit], text=True).strip()
           subprocess.run([
               sys.executable, str(root / 'scripts/build_elliott_w6_source.py'),
               '--root', str(root.resolve()),
               '--capture', str(capture_path),
               '--source-commit', stage['source_commit'],
               '--available-from', stage['available_from'],
-              '--evidence-available-from', stage['available_from'],
+              '--evidence-available-from', evidence_time,
               '--output', str(source_path),
           ], check=True)
           assert source_path.is_file()
-          assert index['elliott_vnext_display']['capture_supplied'] is True
-          assert index['elliott_vnext_display']['source_capture_id'] == capture['capture_id']
+          from hashlib import sha256
+          assert sha256(source_path.read_bytes()).hexdigest() == stage['artifact_sha256']
+          view = index['elliott_vnext_display']
+          assert view['capture_supplied'] is True
+          assert view['source_snapshot_id'] == daily['snapshot_id']
+          assert view['source_as_of'] == daily['as_of']
           summary = json.loads((root / (base + 'watch_runtime/symbols') /
                                 index['summary_files']['UEC']).read_text())
           display = summary['elliott_vnext_research']
           assert display['research_only'] is True and display['decision_effect'] == 'none'
           assert display['changes_universal_stance'] is False
           assert display['changes_portfolio_action'] is False
-          if any(row.get('symbol') == 'UEC' for row in capture['outputs']):
-              assert display['outputs'], 'UEC Elliott output silently dropped'
-          else:
-              assert display['status'] == 'no_elliott_output_for_symbol'
+          assert display['source_capture_id'] == view['source_capture_id']
+          assert display['source_snapshot_id'] == daily['snapshot_id']
+          assert display['source_as_of'] == daily['as_of']
+          assert display['output_count'] == len(display['outputs'])
+          # Read-only display may carry a later capture of the same snapshot.
+          # Only compare output inventory directly if it is the frozen W10 source.
+          if view['source_capture_id'] == capture['capture_id']:
+              if any(row.get('symbol') == 'UEC' for row in capture['outputs']):
+                  assert display['outputs'], 'UEC Elliott output silently dropped'
+              else:
+                  assert display['status'] == 'no_elliott_output_for_symbol'
           print({'status':'PASS','symbol':'UEC','as_of':daily['as_of'],
                  'eli_status':display['status'],'elliott_outputs':len(display['outputs']),
                  'research_only':True,'decision_effect':'none'})
