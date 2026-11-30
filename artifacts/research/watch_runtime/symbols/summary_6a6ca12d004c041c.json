@@ -1,8 +1,8 @@
 {
-  "decision_as_of": "2026-11-29T09:32:56.298787+00:00",
+  "decision_as_of": "2026-11-29T23:48:23.506660+00:00",
   "decision_logic_changed": false,
   "elliott_vnext_research": {
-    "captured_at": "2026-11-28T00:16:16.847127+00:00",
+    "captured_at": "2026-11-29T23:34:19.768681+00:00",
     "changes_portfolio_action": false,
     "changes_universal_stance": false,
     "decision_effect": "none",
@@ -13,13 +13,13 @@
     "reason": "current_capture_contains_no_6h_output_for_symbol",
     "research_only": true,
     "review_contexts_are_actions": false,
-    "scanner_published_at": "2026-11-28T00:12:02+00:00",
+    "scanner_published_at": "2026-11-29T23:30:03+00:00",
     "schema_version": "elliott_vnext_watch_display_v1",
-    "source_as_of": "2026-11-28",
-    "source_capture_id": "44ef34795199002ffe4ba703ac063031eb53210d90fd45879e18182038741e3a",
-    "source_publication_commit": "55da9876886ca387883c58713616440ea0261faf",
-    "source_run_id": "github-46085409272-1",
-    "source_snapshot_id": "a8c4b9cc-8814-4955-b1b8-7e96d3a54ab4",
+    "source_as_of": "2026-11-29",
+    "source_capture_id": "fc139abb0f4f3f210d26362a1b790f3a24f88aa1356fac23845cd02886458229",
+    "source_publication_commit": "352a22a4234312574955634cc92a3e0a33415591",
+    "source_run_id": "github-46322628996-1",
+    "source_snapshot_id": "54d68f6c-c268-4f71-9369-c121f1c6e498",
     "status": "no_elliott_output_for_symbol",
     "symbol": "SYK",
     "validation_partition": "prospective_unspent",
@@ -31,10 +31,11 @@
     "known_directional_claim_ids": [
       "timing:SYK:0b9187e88ff3ae83:60T",
       "timing:SYK:cce5c47f08a2bf66:60T",
+      "timing:SYK:b0fb906b9f3e02ec:60T",
       "timing:SYK:6c608d2ad71a6396:60T"
     ],
     "known_directional_family_counts": {
-      "timing": 3
+      "timing": 4
     },
     "relation_state": "correlated_same_family_support",
     "state": "negative",
@@ -43,7 +44,7 @@
   "portfolio_action_computed": false,
   "private_position_data_included": false,
   "schema_version": "decision_watch_symbol_state_summary_v1",
-  "snapshot_id": "a8c4b9cc-8814-4955-b1b8-7e96d3a54ab4",
+  "snapshot_id": "54d68f6c-c268-4f71-9369-c121f1c6e498",
   "stance_history": [
     {
       "as_of": "2026-09-30T09:51:58.582444+00:00",
@@ -772,6 +773,22 @@
       "source_snapshot_id": "a8c4b9cc-8814-4955-b1b8-7e96d3a54ab4",
       "state": "negative",
       "support_structure": "same_family_correlated_support"
+    },
+    {
+      "as_of": "2026-11-29T22:35:14.391951+00:00",
+      "direction": "negative",
+      "relation_state": "correlated_same_family_support",
+      "source_snapshot_id": "a8595bd3-afe5-403a-a02f-2969a58d57cb",
+      "state": "negative",
+      "support_structure": "same_family_correlated_support"
+    },
+    {
+      "as_of": "2026-11-29T23:48:23.506660+00:00",
+      "direction": "negative",
+      "relation_state": "correlated_same_family_support",
+      "source_snapshot_id": "54d68f6c-c268-4f71-9369-c121f1c6e498",
+      "state": "negative",
+      "support_structure": "same_family_correlated_support"
     }
   ],
   "state_history_path_memory": {
@@ -786,7 +803,7 @@
     "last_overextension_rs3m": 0.1634055936673735,
     "overextension_active": false,
     "recent_overextension": false,
-    "sessions_since_last_overextension": 107,
+    "sessions_since_last_overextension": 108,
     "upstream_review_state": "none",
     "upstream_sequence_state": "no_recent_overextension_context"
   },

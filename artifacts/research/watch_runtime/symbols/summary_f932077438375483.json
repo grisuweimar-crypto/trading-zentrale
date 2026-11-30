@@ -1,8 +1,8 @@
 {
-  "decision_as_of": "2026-11-29T09:32:56.298787+00:00",
+  "decision_as_of": "2026-11-29T23:48:23.506660+00:00",
   "decision_logic_changed": false,
   "elliott_vnext_research": {
-    "captured_at": "2026-11-28T00:16:16.847127+00:00",
+    "captured_at": "2026-11-29T23:34:19.768681+00:00",
     "changes_portfolio_action": false,
     "changes_universal_stance": false,
     "decision_effect": "none",
@@ -13,31 +13,101 @@
     "reason": "current_capture_contains_no_6h_output_for_symbol",
     "research_only": true,
     "review_contexts_are_actions": false,
-    "scanner_published_at": "2026-11-28T00:12:02+00:00",
+    "scanner_published_at": "2026-11-29T23:30:03+00:00",
     "schema_version": "elliott_vnext_watch_display_v1",
-    "source_as_of": "2026-11-28",
-    "source_capture_id": "44ef34795199002ffe4ba703ac063031eb53210d90fd45879e18182038741e3a",
-    "source_publication_commit": "55da9876886ca387883c58713616440ea0261faf",
-    "source_run_id": "github-46085409272-1",
-    "source_snapshot_id": "a8c4b9cc-8814-4955-b1b8-7e96d3a54ab4",
+    "source_as_of": "2026-11-29",
+    "source_capture_id": "fc139abb0f4f3f210d26362a1b790f3a24f88aa1356fac23845cd02886458229",
+    "source_publication_commit": "352a22a4234312574955634cc92a3e0a33415591",
+    "source_run_id": "github-46322628996-1",
+    "source_snapshot_id": "54d68f6c-c268-4f71-9369-c121f1c6e498",
     "status": "no_elliott_output_for_symbol",
     "symbol": "WPM.TO",
     "validation_partition": "prospective_unspent",
     "w10_source_emitted": false
   },
   "latest_universal_stance": {
-    "conflicts": [],
+    "conflicts": [
+      {
+        "negative_claim_ids": [
+          "timing:WPM.TO:e4f8c33d470c0e2f:5T",
+          "timing:WPM.TO:2ed3249c1c56577f:5T",
+          "timing:WPM.TO:9800f91be0712c70:5T",
+          "timing:WPM.TO:401cca5a7c173601:5T",
+          "timing:WPM.TO:1e430f9cea7b7f13:5T",
+          "timing:WPM.TO:283554fb98246319:5T",
+          "timing:WPM.TO:03870b806b6eca6d:5T",
+          "timing:WPM.TO:5f83639c2a489191:5T",
+          "timing:WPM.TO:de6f9e876313f22e:5T",
+          "timing:WPM.TO:bdcecff3727fc9bd:20T",
+          "timing:WPM.TO:dfdda8982133a796:20T",
+          "timing:WPM.TO:9ded9b32e0bc8942:20T",
+          "timing:WPM.TO:494c50d063b91cd4:20T",
+          "timing:WPM.TO:eefa168ef78d755e:20T",
+          "timing:WPM.TO:c3fe1ba2fba5156b:20T",
+          "timing:WPM.TO:c5c42af2647d5f95:20T",
+          "timing:WPM.TO:e205699319458e1e:20T",
+          "timing:WPM.TO:9f8c45116d8eb363:20T",
+          "timing:WPM.TO:153913eb77a6fd4e:40T",
+          "timing:WPM.TO:b5ad69e9c49b4283:40T",
+          "timing:WPM.TO:ba1546185d8440ab:40T",
+          "timing:WPM.TO:8aad3655cfd70cc5:40T",
+          "timing:WPM.TO:40a0ee3503943b7d:40T",
+          "timing:WPM.TO:2447db533437437f:40T",
+          "timing:WPM.TO:81e555089a6cf423:40T"
+        ],
+        "positive_claim_ids": [
+          "timing:WPM.TO:0671faf1011640c5:5T",
+          "timing:WPM.TO:b158fef8cbfb5c55:20T",
+          "timing:WPM.TO:3e260f25164f48ce:40T",
+          "timing:WPM.TO:5b62a0aabd2f08fc:60T"
+        ],
+        "relation_type": "within_family_conflict",
+        "resolved": false
+      }
+    ],
     "direction": null,
-    "known_directional_claim_ids": [],
-    "known_directional_family_counts": {},
-    "relation_state": "insufficient_directional_relation",
-    "state": "insufficient_evidence",
-    "support_structure": "insufficient_directional_relation"
+    "known_directional_claim_ids": [
+      "timing:WPM.TO:0671faf1011640c5:5T",
+      "timing:WPM.TO:e4f8c33d470c0e2f:5T",
+      "timing:WPM.TO:2ed3249c1c56577f:5T",
+      "timing:WPM.TO:9800f91be0712c70:5T",
+      "timing:WPM.TO:401cca5a7c173601:5T",
+      "timing:WPM.TO:1e430f9cea7b7f13:5T",
+      "timing:WPM.TO:283554fb98246319:5T",
+      "timing:WPM.TO:03870b806b6eca6d:5T",
+      "timing:WPM.TO:5f83639c2a489191:5T",
+      "timing:WPM.TO:de6f9e876313f22e:5T",
+      "timing:WPM.TO:b158fef8cbfb5c55:20T",
+      "timing:WPM.TO:bdcecff3727fc9bd:20T",
+      "timing:WPM.TO:dfdda8982133a796:20T",
+      "timing:WPM.TO:9ded9b32e0bc8942:20T",
+      "timing:WPM.TO:494c50d063b91cd4:20T",
+      "timing:WPM.TO:eefa168ef78d755e:20T",
+      "timing:WPM.TO:c3fe1ba2fba5156b:20T",
+      "timing:WPM.TO:c5c42af2647d5f95:20T",
+      "timing:WPM.TO:e205699319458e1e:20T",
+      "timing:WPM.TO:9f8c45116d8eb363:20T",
+      "timing:WPM.TO:3e260f25164f48ce:40T",
+      "timing:WPM.TO:153913eb77a6fd4e:40T",
+      "timing:WPM.TO:b5ad69e9c49b4283:40T",
+      "timing:WPM.TO:ba1546185d8440ab:40T",
+      "timing:WPM.TO:8aad3655cfd70cc5:40T",
+      "timing:WPM.TO:40a0ee3503943b7d:40T",
+      "timing:WPM.TO:2447db533437437f:40T",
+      "timing:WPM.TO:81e555089a6cf423:40T",
+      "timing:WPM.TO:5b62a0aabd2f08fc:60T"
+    ],
+    "known_directional_family_counts": {
+      "timing": 29
+    },
+    "relation_state": "conflict_present",
+    "state": "conflicted",
+    "support_structure": "unresolved_conflict"
   },
   "portfolio_action_computed": false,
   "private_position_data_included": false,
   "schema_version": "decision_watch_symbol_state_summary_v1",
-  "snapshot_id": "a8c4b9cc-8814-4955-b1b8-7e96d3a54ab4",
+  "snapshot_id": "54d68f6c-c268-4f71-9369-c121f1c6e498",
   "stance_history": [
     {
       "as_of": "2026-09-30T09:51:58.582444+00:00",
@@ -766,6 +836,22 @@
       "source_snapshot_id": "a8c4b9cc-8814-4955-b1b8-7e96d3a54ab4",
       "state": "insufficient_evidence",
       "support_structure": "insufficient_directional_relation"
+    },
+    {
+      "as_of": "2026-11-29T22:35:14.391951+00:00",
+      "direction": null,
+      "relation_state": "conflict_present",
+      "source_snapshot_id": "a8595bd3-afe5-403a-a02f-2969a58d57cb",
+      "state": "conflicted",
+      "support_structure": "unresolved_conflict"
+    },
+    {
+      "as_of": "2026-11-29T23:48:23.506660+00:00",
+      "direction": null,
+      "relation_state": "conflict_present",
+      "source_snapshot_id": "54d68f6c-c268-4f71-9369-c121f1c6e498",
+      "state": "conflicted",
+      "support_structure": "unresolved_conflict"
     }
   ],
   "state_history_path_memory": {
@@ -780,7 +866,7 @@
     "last_overextension_rs3m": 0.1613621119436621,
     "overextension_active": false,
     "recent_overextension": false,
-    "sessions_since_last_overextension": 37,
+    "sessions_since_last_overextension": 38,
     "upstream_review_state": "none",
     "upstream_sequence_state": "no_recent_overextension_context"
   },
@@ -792,6 +878,6 @@
     "required_confirmation_count": 2,
     "stable_anchor_is_current_stance": false,
     "stable_directional_anchor": "positive",
-    "status": "blocked_insufficient"
+    "status": "blocked_conflict"
   }
 }
