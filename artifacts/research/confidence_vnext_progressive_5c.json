@@ -3,18 +3,18 @@
   "schema_version": "phase5c_progressive_learning_v1",
   "status": "progressive_learning_active",
   "source_schema_version": "phase5b_shadow_v2",
-  "claims": 84272,
-  "mature_outcomes": 32287,
+  "claims": 85120,
+  "mature_outcomes": 34249,
   "horizons": {
     "5": {
       "stage": "robust_learning_base",
       "pilot_ready": true,
       "robust_learning_base": true,
-      "training_rows": 1884,
+      "training_rows": 1889,
       "symbols": 212,
-      "directional_rows": 899,
-      "directional_symbols": 190,
-      "observation_dates": 41,
+      "directional_rows": 900,
+      "directional_symbols": 191,
+      "observation_dates": 42,
       "support_regions": 5,
       "requirements": {
         "minimum_pilot_observation_dates": 2,
@@ -24,19 +24,19 @@
         "fixed_event_spacing_sessions": 5,
         "robust_block_length_observation_dates": 10
       },
-      "latest_candidate_version": "phase5c-5T-f743f66b648c4027",
-      "candidate_version_from_current_evidence": "phase5c-5T-f743f66b648c4027",
-      "version_count": 48
+      "latest_candidate_version": "phase5c-5T-0ce04603cdc0a3a3",
+      "candidate_version_from_current_evidence": "phase5c-5T-0ce04603cdc0a3a3",
+      "version_count": 49
     },
     "20": {
       "stage": "pilot_learning",
       "pilot_ready": true,
       "robust_learning_base": false,
-      "training_rows": 1236,
+      "training_rows": 1241,
       "symbols": 210,
-      "directional_rows": 191,
-      "directional_symbols": 191,
-      "observation_dates": 26,
+      "directional_rows": 194,
+      "directional_symbols": 194,
+      "observation_dates": 27,
       "support_regions": 1,
       "requirements": {
         "minimum_pilot_observation_dates": 2,
@@ -46,15 +46,15 @@
         "fixed_event_spacing_sessions": 5,
         "robust_block_length_observation_dates": 40
       },
-      "latest_candidate_version": "phase5c-20T-a1df5116b1545050",
-      "candidate_version_from_current_evidence": "phase5c-20T-a1df5116b1545050",
-      "version_count": 37
+      "latest_candidate_version": "phase5c-20T-707c0812db6b2b5d",
+      "candidate_version_from_current_evidence": "phase5c-20T-707c0812db6b2b5d",
+      "version_count": 38
     },
     "40": {
       "stage": "pilot_learning",
       "pilot_ready": true,
       "robust_learning_base": false,
-      "training_rows": 399,
+      "training_rows": 403,
       "symbols": 203,
       "directional_rows": 0,
       "directional_symbols": 0,
@@ -68,9 +68,9 @@
         "fixed_event_spacing_sessions": 5,
         "robust_block_length_observation_dates": 80
       },
-      "latest_candidate_version": "phase5c-40T-032cadf8179988da",
-      "candidate_version_from_current_evidence": "phase5c-40T-032cadf8179988da",
-      "version_count": 13
+      "latest_candidate_version": "phase5c-40T-c2bb1b960b986ebd",
+      "candidate_version_from_current_evidence": "phase5c-40T-c2bb1b960b986ebd",
+      "version_count": 14
     },
     "60": {
       "stage": "collecting",
@@ -95,9 +95,13 @@
       "version_count": 0
     }
   },
-  "model_versions": 98,
-  "version_chain_tip": "fd20c9343ab949398bc3d0ced3aabc159cf7077dcbb2a9db996c6f8ad961fcc1",
-  "new_model_versions": [],
+  "model_versions": 101,
+  "version_chain_tip": "98eaca1621bc1960a6227bd824c6516f5cea4a4b440dc47715b48677adb283d1",
+  "new_model_versions": [
+    "phase5c-5T-0ce04603cdc0a3a3",
+    "phase5c-20T-707c0812db6b2b5d",
+    "phase5c-40T-c2bb1b960b986ebd"
+  ],
   "semantics": {
     "research_only": true,
     "dynamic_horizon_specific_learning": true,
