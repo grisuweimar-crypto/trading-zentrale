@@ -1,8 +1,8 @@
 {
-  "decision_as_of": "2026-11-29T23:48:23.506660+00:00",
+  "decision_as_of": "2026-12-01T06:05:57.906631+00:00",
   "decision_logic_changed": false,
   "elliott_vnext_research": {
-    "captured_at": "2026-11-29T23:34:19.768681+00:00",
+    "captured_at": "2026-12-01T05:52:46.535966+00:00",
     "changes_portfolio_action": false,
     "changes_universal_stance": false,
     "decision_effect": "none",
@@ -13,69 +13,35 @@
     "reason": "current_capture_contains_no_6h_output_for_symbol",
     "research_only": true,
     "review_contexts_are_actions": false,
-    "scanner_published_at": "2026-11-29T23:30:03+00:00",
+    "scanner_published_at": "2026-12-01T05:48:16+00:00",
     "schema_version": "elliott_vnext_watch_display_v1",
-    "source_as_of": "2026-11-29",
-    "source_capture_id": "fc139abb0f4f3f210d26362a1b790f3a24f88aa1356fac23845cd02886458229",
-    "source_publication_commit": "352a22a4234312574955634cc92a3e0a33415591",
-    "source_run_id": "github-46322628996-1",
-    "source_snapshot_id": "54d68f6c-c268-4f71-9369-c121f1c6e498",
+    "source_as_of": "2026-12-01",
+    "source_capture_id": "1c35d5586b3c087730facea02a3ba3006f705a2c220da41cfcae02a7e6deac54",
+    "source_publication_commit": "e3a03285680ffb50f7313605374ad528c53c2015",
+    "source_run_id": "github-46584524443-1",
+    "source_snapshot_id": "ab25ebf6-31d9-4ae0-82bf-c3d3142c4e6e",
     "status": "no_elliott_output_for_symbol",
     "symbol": "SU.PA",
     "validation_partition": "prospective_unspent",
     "w10_source_emitted": false
   },
   "latest_universal_stance": {
-    "conflicts": [
-      {
-        "negative_claim_ids": [
-          "timing:SU.PA:5df2a86791ff5f88:60T",
-          "timing:SU.PA:b0fb906b9f3e02ec:60T",
-          "timing:SU.PA:51a8cac8cfa550aa:60T",
-          "timing:SU.PA:1691f75766881bca:60T"
-        ],
-        "positive_claim_ids": [
-          "timing:SU.PA:9aace91dab644870:5T",
-          "timing:SU.PA:03f6bed3788ea96b:5T",
-          "timing:SU.PA:2ec83739629fba4d:5T",
-          "timing:SU.PA:42bcd8a34d314c09:5T",
-          "timing:SU.PA:838b819bd450346e:5T",
-          "timing:SU.PA:6267ff2c27f27eb8:20T",
-          "timing:SU.PA:cad5eb04910821c4:20T",
-          "timing:SU.PA:a0bebf08166a0860:60T",
-          "timing:SU.PA:2fbfff31832fc700:60T"
-        ],
-        "relation_type": "within_family_conflict",
-        "resolved": false
-      }
-    ],
-    "direction": null,
+    "conflicts": [],
+    "direction": "positive",
     "known_directional_claim_ids": [
-      "timing:SU.PA:9aace91dab644870:5T",
-      "timing:SU.PA:03f6bed3788ea96b:5T",
-      "timing:SU.PA:2ec83739629fba4d:5T",
-      "timing:SU.PA:42bcd8a34d314c09:5T",
-      "timing:SU.PA:838b819bd450346e:5T",
-      "timing:SU.PA:6267ff2c27f27eb8:20T",
-      "timing:SU.PA:cad5eb04910821c4:20T",
-      "timing:SU.PA:a0bebf08166a0860:60T",
-      "timing:SU.PA:2fbfff31832fc700:60T",
-      "timing:SU.PA:5df2a86791ff5f88:60T",
-      "timing:SU.PA:b0fb906b9f3e02ec:60T",
-      "timing:SU.PA:51a8cac8cfa550aa:60T",
-      "timing:SU.PA:1691f75766881bca:60T"
+      "timing:SU.PA:e3f414dec0e09a39:40T"
     ],
     "known_directional_family_counts": {
-      "timing": 13
+      "timing": 1
     },
-    "relation_state": "conflict_present",
-    "state": "conflicted",
-    "support_structure": "unresolved_conflict"
+    "relation_state": "single_direction_or_unopposed",
+    "state": "positive",
+    "support_structure": "single_direction_or_unopposed"
   },
   "portfolio_action_computed": false,
   "private_position_data_included": false,
   "schema_version": "decision_watch_symbol_state_summary_v1",
-  "snapshot_id": "54d68f6c-c268-4f71-9369-c121f1c6e498",
+  "snapshot_id": "ab25ebf6-31d9-4ae0-82bf-c3d3142c4e6e",
   "stance_history": [
     {
       "as_of": "2026-09-30T09:51:58.582444+00:00",
@@ -820,6 +786,14 @@
       "source_snapshot_id": "54d68f6c-c268-4f71-9369-c121f1c6e498",
       "state": "conflicted",
       "support_structure": "unresolved_conflict"
+    },
+    {
+      "as_of": "2026-12-01T06:05:57.906631+00:00",
+      "direction": "positive",
+      "relation_state": "single_direction_or_unopposed",
+      "source_snapshot_id": "ab25ebf6-31d9-4ae0-82bf-c3d3142c4e6e",
+      "state": "positive",
+      "support_structure": "single_direction_or_unopposed"
     }
   ],
   "state_history_path_memory": {
@@ -827,25 +801,25 @@
       "r_code_downgrade": false,
       "rank_worsening_5t": true,
       "rs3m_falling_5t": true,
-      "score_falling_5t": true,
+      "score_falling_5t": false,
       "trend200_falling_5t": true
     },
     "last_overextension_date": "2026-04-27",
     "last_overextension_rs3m": 0.1518396048435486,
     "overextension_active": false,
     "recent_overextension": false,
-    "sessions_since_last_overextension": 214,
+    "sessions_since_last_overextension": 215,
     "upstream_review_state": "none",
     "upstream_sequence_state": "no_recent_overextension_context"
   },
   "state_history_state": "post_overextension_correction",
   "symbol": "SU.PA",
   "transition_state": {
-    "pending_confirmation_count": 0,
-    "pending_direction": null,
+    "pending_confirmation_count": 1,
+    "pending_direction": "positive",
     "required_confirmation_count": 2,
     "stable_anchor_is_current_stance": false,
     "stable_directional_anchor": "negative",
-    "status": "blocked_conflict"
+    "status": "transition_pending"
   }
 }
