@@ -1,13 +1,13 @@
 {
-  "as_of": "2026-12-08",
-  "bound_at": "2026-12-08T05:50:31.211531+00:00",
+  "as_of": "2026-12-09",
+  "bound_at": "2026-12-09T01:18:24.967717+00:00",
   "boundaries": {
     "decision_semantics_changed": false,
     "historical_provenance_inferred": false,
     "scanner_values_changed": false,
     "scanner_weights_changed": false
   },
-  "content_hash": "5d35dede27ddb061e03d230667483ea881edf1afff1d6ee4de404f23b9ece473",
+  "content_hash": "de73a9a9fcfc24a6cd8b636eee39a9cc567d789ee92dfdb1e03e1918dbb3630c",
   "coverage": {
     "direct_scoring_input_bound": true,
     "historical_backfill": false,
@@ -19,8 +19,8 @@
     "snapshot_identity_bound": true
   },
   "pre_run": {
-    "captured_at": "2026-12-08T05:48:55.651303+00:00",
-    "code_revision": "d58741abd6b218c82e592f99e89b86193abc7ca6",
+    "captured_at": "2026-12-09T01:16:48.263206+00:00",
+    "code_revision": "ff91f409d00099da9e96532d901be952afe86196",
     "historical_backfill": false,
     "inputs": [
       {
@@ -28,8 +28,8 @@
         "path": "artifacts/watchlist/watchlist.csv",
         "required": true,
         "role": "persistent_watchlist_state",
-        "sha256": "99c2d7bf8665a831e9189df4a51635576498f36d8fad717a33a478e3a4a6119b",
-        "size_bytes": 258321
+        "sha256": "11315bc58bfcbbf422ec13636b7820e54ea14a44a344a76e6cb5e63dda913d3a",
+        "size_bytes": 257960
       },
       {
         "exists": true,
@@ -56,7 +56,7 @@
         "size_bytes": null
       }
     ],
-    "run_id": "github-47996894273-1",
+    "run_id": "github-48203131295-1",
     "runtime_intent": {
       "scanner_fetch_yahoo": "1"
     },
@@ -65,38 +65,38 @@
     "schema_version": "scanner_pre_run_provenance_v1",
     "selected_watchlist_input": "artifacts/watchlist/watchlist.csv"
   },
-  "run_id": "github-47996894273-1",
+  "run_id": "github-48203131295-1",
   "runtime": {
-    "captured_at": "2026-12-08T05:49:01.853617+00:00",
-    "code_revision": "d58741abd6b218c82e592f99e89b86193abc7ca6",
+    "captured_at": "2026-12-09T01:16:54.493575+00:00",
+    "code_revision": "ff91f409d00099da9e96532d901be952afe86196",
     "historical_backfill": false,
-    "run_id": "github-47996894273-1",
+    "run_id": "github-48203131295-1",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7",
     "schema_version": "scanner_runtime_provenance_v1",
     "scoring_rows_input": {
       "path": "artifacts/watchlist/watchlist_full_raw.csv",
-      "sha256": "11315bc58bfcbbf422ec13636b7820e54ea14a44a344a76e6cb5e63dda913d3a",
-      "size_bytes": 257960
+      "sha256": "73ef1bd2716305c1bb14990e626b741f940f205f2c26a3e89131e312e2f44358",
+      "size_bytes": 257931
     },
     "selected_scoring_universe": {
       "path": "artifacts/watchlist/watchlist.csv",
-      "sha256": "11315bc58bfcbbf422ec13636b7820e54ea14a44a344a76e6cb5e63dda913d3a",
-      "size_bytes": 257960
+      "sha256": "73ef1bd2716305c1bb14990e626b741f940f205f2c26a3e89131e312e2f44358",
+      "size_bytes": 257931
     },
     "yahoo_enrichment": {
       "benchmark_crypto": "BTC-USD",
       "benchmark_stock": "SPY",
       "enabled": true,
-      "market_date": "2026-12-08",
+      "market_date": "2026-12-09",
       "market_regime_crypto": "bear",
       "market_regime_stock": "bear",
-      "market_trend200_crypto": -0.3435997871472064,
+      "market_trend200_crypto": -0.3281020396626183,
       "market_trend200_stock": -0.015650490928088234,
       "provider_fetch_completed_at_utc": null,
       "provider_fetch_started_at_utc": null,
-      "provider_frame_rows": 429,
-      "provider_frame_sha256": "b30f201ad688eec17df3245d66fc69cad0e7ce1ba32e30e17ba9e8f7576f8afe",
+      "provider_frame_rows": 428,
+      "provider_frame_sha256": "f2953684ed4c0e672445a4b0dff25788c5f49d0cad8b45ca669f810f81177707",
       "tickers_failed": 0,
       "tickers_fetched": 228,
       "tickers_total": 220
@@ -104,14 +104,14 @@
   },
   "scanner_output": {
     "latest_scanner_path": "artifacts/research/latest_scanner.csv",
-    "latest_scanner_sha256": "6f3fde2939beb18a3098ed167860f870c6ed476f4d6cda3657ffb22df41b8f5a",
+    "latest_scanner_sha256": "913b16f9cd61df79e8347c2ea6786ed6ee41e78790bf01903e64f129a9fbc0a7",
     "source_file": "artifacts/watchlist/watchlist_full.csv",
-    "source_sha256": "c663c4de48c4074e3869a871546580464d6c8ed481ba95c9e1a7555ea515cd4c"
+    "source_sha256": "c41115b8939fa5badf693a50f6cd4fc0fff3529f5aa7371c716e7e64ee3ed6ba"
   },
   "schema_version": "scanner_input_provenance_v1",
-  "snapshot_id": "3bec76d6-6651-494c-a3c2-5862a74a6848",
+  "snapshot_id": "ee5cac62-e22e-4d93-8864-549202e3e115",
   "transform_identity": {
-    "code_revision": "d58741abd6b218c82e592f99e89b86193abc7ca6",
+    "code_revision": "ff91f409d00099da9e96532d901be952afe86196",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7"
   }
