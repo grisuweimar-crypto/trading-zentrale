@@ -1,13 +1,13 @@
 {
   "as_of": "2026-12-09",
-  "bound_at": "2026-12-09T01:18:24.967717+00:00",
+  "bound_at": "2026-12-09T02:56:46.842598+00:00",
   "boundaries": {
     "decision_semantics_changed": false,
     "historical_provenance_inferred": false,
     "scanner_values_changed": false,
     "scanner_weights_changed": false
   },
-  "content_hash": "de73a9a9fcfc24a6cd8b636eee39a9cc567d789ee92dfdb1e03e1918dbb3630c",
+  "content_hash": "147430ba6eac89007abc930c8eb1095d6477acb43ac26038be2e337d2f8fbc33",
   "coverage": {
     "direct_scoring_input_bound": true,
     "historical_backfill": false,
@@ -19,8 +19,8 @@
     "snapshot_identity_bound": true
   },
   "pre_run": {
-    "captured_at": "2026-12-09T01:16:48.263206+00:00",
-    "code_revision": "ff91f409d00099da9e96532d901be952afe86196",
+    "captured_at": "2026-12-09T02:55:52.766178+00:00",
+    "code_revision": "94c9a4ee4bddd351cfa5163c37b13dafb9de8d40",
     "historical_backfill": false,
     "inputs": [
       {
@@ -28,8 +28,8 @@
         "path": "artifacts/watchlist/watchlist.csv",
         "required": true,
         "role": "persistent_watchlist_state",
-        "sha256": "11315bc58bfcbbf422ec13636b7820e54ea14a44a344a76e6cb5e63dda913d3a",
-        "size_bytes": 257960
+        "sha256": "73ef1bd2716305c1bb14990e626b741f940f205f2c26a3e89131e312e2f44358",
+        "size_bytes": 257931
       },
       {
         "exists": true,
@@ -56,7 +56,7 @@
         "size_bytes": null
       }
     ],
-    "run_id": "github-48203131295-1",
+    "run_id": "github-48216689361-1",
     "runtime_intent": {
       "scanner_fetch_yahoo": "1"
     },
@@ -65,24 +65,24 @@
     "schema_version": "scanner_pre_run_provenance_v1",
     "selected_watchlist_input": "artifacts/watchlist/watchlist.csv"
   },
-  "run_id": "github-48203131295-1",
+  "run_id": "github-48216689361-1",
   "runtime": {
-    "captured_at": "2026-12-09T01:16:54.493575+00:00",
-    "code_revision": "ff91f409d00099da9e96532d901be952afe86196",
+    "captured_at": "2026-12-09T02:55:55.983272+00:00",
+    "code_revision": "94c9a4ee4bddd351cfa5163c37b13dafb9de8d40",
     "historical_backfill": false,
-    "run_id": "github-48203131295-1",
+    "run_id": "github-48216689361-1",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7",
     "schema_version": "scanner_runtime_provenance_v1",
     "scoring_rows_input": {
       "path": "artifacts/watchlist/watchlist_full_raw.csv",
-      "sha256": "73ef1bd2716305c1bb14990e626b741f940f205f2c26a3e89131e312e2f44358",
-      "size_bytes": 257931
+      "sha256": "02a33c04e12affacc6323c5d0b0829d78129b00ae32ea68d615cc9b951de19ad",
+      "size_bytes": 257930
     },
     "selected_scoring_universe": {
       "path": "artifacts/watchlist/watchlist.csv",
-      "sha256": "73ef1bd2716305c1bb14990e626b741f940f205f2c26a3e89131e312e2f44358",
-      "size_bytes": 257931
+      "sha256": "02a33c04e12affacc6323c5d0b0829d78129b00ae32ea68d615cc9b951de19ad",
+      "size_bytes": 257930
     },
     "yahoo_enrichment": {
       "benchmark_crypto": "BTC-USD",
@@ -96,7 +96,7 @@
       "provider_fetch_completed_at_utc": null,
       "provider_fetch_started_at_utc": null,
       "provider_frame_rows": 428,
-      "provider_frame_sha256": "f2953684ed4c0e672445a4b0dff25788c5f49d0cad8b45ca669f810f81177707",
+      "provider_frame_sha256": "5537b3ada5cfb4bec065343d6e1f0b211f4f5a90600ef12ed75b34427f920194",
       "tickers_failed": 0,
       "tickers_fetched": 228,
       "tickers_total": 220
@@ -104,14 +104,14 @@
   },
   "scanner_output": {
     "latest_scanner_path": "artifacts/research/latest_scanner.csv",
-    "latest_scanner_sha256": "913b16f9cd61df79e8347c2ea6786ed6ee41e78790bf01903e64f129a9fbc0a7",
+    "latest_scanner_sha256": "5763c45e80abb9eead20f5802d6884e73a798dfb600cfe482f607dcf744ec563",
     "source_file": "artifacts/watchlist/watchlist_full.csv",
-    "source_sha256": "c41115b8939fa5badf693a50f6cd4fc0fff3529f5aa7371c716e7e64ee3ed6ba"
+    "source_sha256": "41314e3863f9f93a367e9db48874bcfb785e254b252ae0a13b95d2dafb78a208"
   },
   "schema_version": "scanner_input_provenance_v1",
-  "snapshot_id": "ee5cac62-e22e-4d93-8864-549202e3e115",
+  "snapshot_id": "042601a7-0170-4494-b2d6-465aee2e493d",
   "transform_identity": {
-    "code_revision": "ff91f409d00099da9e96532d901be952afe86196",
+    "code_revision": "94c9a4ee4bddd351cfa5163c37b13dafb9de8d40",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7"
   }
