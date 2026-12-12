@@ -1,13 +1,13 @@
 {
   "as_of": "2026-12-12",
-  "bound_at": "2026-12-12T08:12:34.869336+00:00",
+  "bound_at": "2026-12-12T08:59:57.553860+00:00",
   "boundaries": {
     "decision_semantics_changed": false,
     "historical_provenance_inferred": false,
     "scanner_values_changed": false,
     "scanner_weights_changed": false
   },
-  "content_hash": "bc9f06b548a3d00ca256e5f2b17544a382de00ded212f9a906202ffcc7c1cdac",
+  "content_hash": "8c5b9550ed9dfc07367c1dd625a581a6d59957dafcaa47be0d9fac74655b7070",
   "coverage": {
     "direct_scoring_input_bound": true,
     "historical_backfill": false,
@@ -19,8 +19,8 @@
     "snapshot_identity_bound": true
   },
   "pre_run": {
-    "captured_at": "2026-12-12T08:10:55.953968+00:00",
-    "code_revision": "340c53c91670a37071f4f97618023e2b755f2eee",
+    "captured_at": "2026-12-12T08:58:35.636473+00:00",
+    "code_revision": "8a532bdf2ecf6b758dc5524e4ac61ad1f0b8e2e9",
     "historical_backfill": false,
     "inputs": [
       {
@@ -28,7 +28,7 @@
         "path": "artifacts/watchlist/watchlist.csv",
         "required": true,
         "role": "persistent_watchlist_state",
-        "sha256": "12242aff7aa301bf2a2a5ead258241302a79a8799c0b6e3f42fa2b7a788c37ab",
+        "sha256": "0beed163d0315c9e76d35af125082e0711b3ab7bae62035011c975b97a9950ed",
         "size_bytes": 258758
       },
       {
@@ -56,7 +56,7 @@
         "size_bytes": null
       }
     ],
-    "run_id": "github-48950658889-1",
+    "run_id": "github-48954930086-1",
     "runtime_intent": {
       "scanner_fetch_yahoo": "1"
     },
@@ -65,24 +65,24 @@
     "schema_version": "scanner_pre_run_provenance_v1",
     "selected_watchlist_input": "artifacts/watchlist/watchlist.csv"
   },
-  "run_id": "github-48950658889-1",
+  "run_id": "github-48954930086-1",
   "runtime": {
-    "captured_at": "2026-12-12T08:11:02.013042+00:00",
-    "code_revision": "340c53c91670a37071f4f97618023e2b755f2eee",
+    "captured_at": "2026-12-12T08:58:40.780785+00:00",
+    "code_revision": "8a532bdf2ecf6b758dc5524e4ac61ad1f0b8e2e9",
     "historical_backfill": false,
-    "run_id": "github-48950658889-1",
+    "run_id": "github-48954930086-1",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7",
     "schema_version": "scanner_runtime_provenance_v1",
     "scoring_rows_input": {
       "path": "artifacts/watchlist/watchlist_full_raw.csv",
-      "sha256": "0beed163d0315c9e76d35af125082e0711b3ab7bae62035011c975b97a9950ed",
-      "size_bytes": 258758
+      "sha256": "023e22187abc5f08677909af1fb04094f1b9b450acb9d2c4947762e061423578",
+      "size_bytes": 258757
     },
     "selected_scoring_universe": {
       "path": "artifacts/watchlist/watchlist.csv",
-      "sha256": "0beed163d0315c9e76d35af125082e0711b3ab7bae62035011c975b97a9950ed",
-      "size_bytes": 258758
+      "sha256": "023e22187abc5f08677909af1fb04094f1b9b450acb9d2c4947762e061423578",
+      "size_bytes": 258757
     },
     "yahoo_enrichment": {
       "benchmark_crypto": "BTC-USD",
@@ -95,8 +95,8 @@
       "market_trend200_stock": -0.038119635913363314,
       "provider_fetch_completed_at_utc": null,
       "provider_fetch_started_at_utc": null,
-      "provider_frame_rows": 428,
-      "provider_frame_sha256": "5f679654de24ff49bff5224a156de245a4e72a1d54dd0dd957bfda537c76da85",
+      "provider_frame_rows": 427,
+      "provider_frame_sha256": "f9e41be1461d92b47087940940a8ce7c78ac1dffa9571d3c38bd9cee20e9f492",
       "tickers_failed": 0,
       "tickers_fetched": 228,
       "tickers_total": 220
@@ -104,14 +104,14 @@
   },
   "scanner_output": {
     "latest_scanner_path": "artifacts/research/latest_scanner.csv",
-    "latest_scanner_sha256": "637aecf5ca730e31eb332998bcf8a2c7c96fdad7a5ef9e6c79603e9cbb9bc60a",
+    "latest_scanner_sha256": "ed9d6224086726cfe610d2f56a9222376c2b6c2c85ff0960df4e8b15ca32de1b",
     "source_file": "artifacts/watchlist/watchlist_full.csv",
-    "source_sha256": "6f409e8cd1bc63612da69c78d6da4b00748b2e4a08daa94e32e8c02afb54524f"
+    "source_sha256": "68732face3e92fe7f4ecaa8b47e5e404adc5a8272e82d8e75b74c7008c9bae7f"
   },
   "schema_version": "scanner_input_provenance_v1",
-  "snapshot_id": "88ca6149-5e6a-4396-b91f-322f6190b39c",
+  "snapshot_id": "966c47c4-3fe2-4cf6-9a74-b749d8ae66fb",
   "transform_identity": {
-    "code_revision": "340c53c91670a37071f4f97618023e2b755f2eee",
+    "code_revision": "8a532bdf2ecf6b758dc5524e4ac61ad1f0b8e2e9",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7"
   }
