@@ -1,13 +1,13 @@
 {
-  "as_of": "2026-12-13",
-  "bound_at": "2026-12-13T07:07:19.016636+00:00",
+  "as_of": "2026-12-14",
+  "bound_at": "2026-12-14T05:36:04.459635+00:00",
   "boundaries": {
     "decision_semantics_changed": false,
     "historical_provenance_inferred": false,
     "scanner_values_changed": false,
     "scanner_weights_changed": false
   },
-  "content_hash": "9a91e74ad90ce3d25f2fc75e9d1fb4345fe51d10f8e3100ac727ef85605f47cb",
+  "content_hash": "988d23e0fba764ea52e043b5d3f633101b26fecede3bf898db7d0ef14f4c54a2",
   "coverage": {
     "direct_scoring_input_bound": true,
     "historical_backfill": false,
@@ -19,8 +19,8 @@
     "snapshot_identity_bound": true
   },
   "pre_run": {
-    "captured_at": "2026-12-13T07:05:52.593042+00:00",
-    "code_revision": "432f3431dc72e45cb410ab4eaa47b8edb98c7e66",
+    "captured_at": "2026-12-14T05:34:25.429337+00:00",
+    "code_revision": "b67976a97a5555222f125a0f107df935c977ed10",
     "historical_backfill": false,
     "inputs": [
       {
@@ -28,8 +28,8 @@
         "path": "artifacts/watchlist/watchlist.csv",
         "required": true,
         "role": "persistent_watchlist_state",
-        "sha256": "5509a2b30061a0e3b930c4fe94159cddca441d768502cdb7b4e939dbde4332a0",
-        "size_bytes": 258201
+        "sha256": "11e361cec9d967c223e1240cb04d47bab3d77d51993453a3a7022c64b472f474",
+        "size_bytes": 258746
       },
       {
         "exists": true,
@@ -56,7 +56,7 @@
         "size_bytes": null
       }
     ],
-    "run_id": "github-49079809260-1",
+    "run_id": "github-49220138813-1",
     "runtime_intent": {
       "scanner_fetch_yahoo": "1"
     },
@@ -65,30 +65,30 @@
     "schema_version": "scanner_pre_run_provenance_v1",
     "selected_watchlist_input": "artifacts/watchlist/watchlist.csv"
   },
-  "run_id": "github-49079809260-1",
+  "run_id": "github-49220138813-1",
   "runtime": {
-    "captured_at": "2026-12-13T07:05:58.105252+00:00",
-    "code_revision": "432f3431dc72e45cb410ab4eaa47b8edb98c7e66",
+    "captured_at": "2026-12-14T05:34:31.924998+00:00",
+    "code_revision": "b67976a97a5555222f125a0f107df935c977ed10",
     "historical_backfill": false,
-    "run_id": "github-49079809260-1",
+    "run_id": "github-49220138813-1",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7",
     "schema_version": "scanner_runtime_provenance_v1",
     "scoring_rows_input": {
       "path": "artifacts/watchlist/watchlist_full_raw.csv",
-      "sha256": "11e361cec9d967c223e1240cb04d47bab3d77d51993453a3a7022c64b472f474",
-      "size_bytes": 258746
+      "sha256": "63ad08bb0536aa3768a5d957854d7206db9260b8eb610a8a1206de23a26a9561",
+      "size_bytes": 258208
     },
     "selected_scoring_universe": {
       "path": "artifacts/watchlist/watchlist.csv",
-      "sha256": "11e361cec9d967c223e1240cb04d47bab3d77d51993453a3a7022c64b472f474",
-      "size_bytes": 258746
+      "sha256": "63ad08bb0536aa3768a5d957854d7206db9260b8eb610a8a1206de23a26a9561",
+      "size_bytes": 258208
     },
     "yahoo_enrichment": {
       "benchmark_crypto": "BTC-USD",
       "benchmark_stock": "SPY",
       "enabled": true,
-      "market_date": "2026-12-13",
+      "market_date": "2026-12-14",
       "market_regime_crypto": "bear",
       "market_regime_stock": "bear",
       "market_trend200_crypto": -0.31837288563028954,
@@ -104,14 +104,14 @@
   },
   "scanner_output": {
     "latest_scanner_path": "artifacts/research/latest_scanner.csv",
-    "latest_scanner_sha256": "f981ca4358e79d659ccc2d5d5573a68bb712424e53d522fe1bb09be8f46d9dde",
+    "latest_scanner_sha256": "7c3fd6555c3d81d2f6dabcd9f89e6ab5595f44b2929ca67cb6936c40cce1ea15",
     "source_file": "artifacts/watchlist/watchlist_full.csv",
-    "source_sha256": "6a4c67c3985cc5bf2004db1492dfa4f837a4348aad3c3662cdd8af242ff9b204"
+    "source_sha256": "7823b689790765b4276cead46d07bc654e1f2b9cd36922b702de9ce546418c6e"
   },
   "schema_version": "scanner_input_provenance_v1",
-  "snapshot_id": "27141253-65f3-4a87-a1e2-53de7545a944",
+  "snapshot_id": "b4c52c7f-df09-4c11-9c1e-c9bd01397729",
   "transform_identity": {
-    "code_revision": "432f3431dc72e45cb410ab4eaa47b8edb98c7e66",
+    "code_revision": "b67976a97a5555222f125a0f107df935c977ed10",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7"
   }
