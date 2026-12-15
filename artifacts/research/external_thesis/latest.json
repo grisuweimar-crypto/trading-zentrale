@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-15",
   "baseline_policy": "last_complete_close_strictly_before_publication_date",
   "claim_count": 20,
   "claims": [
@@ -140,72 +140,13 @@
       }
     },
     {
-      "baseline": {
-        "close": 60.95,
-        "date": "2026-10-07"
-      },
       "claim_id": "EXT-20261008-IFX.DE",
-      "currency": "EUR",
-      "external_target": 65,
-      "provider_success": "NOT_ASSESSABLE_NO_EXPLICIT_TARGET_DEADLINE",
       "publication_date": "2026-10-08",
+      "reason": "provider_failure_or_currency_unverified",
       "research_only": true,
       "scanner_comparison": "NO_VERIFIED_ASOF_SNAPSHOT",
-      "source_capture_class": "retrospective_source_recovery",
-      "symbol": "IFX.DE",
-      "target_deadline": null,
-      "windows": {
-        "1": {
-          "date": "2026-10-09",
-          "return_pct_adjusted": -3.429,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        },
-        "10": {
-          "date": "2026-10-22",
-          "return_pct_adjusted": -18.1542,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        },
-        "20": {
-          "date": "2026-11-05",
-          "return_pct_adjusted": -24.6103,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        },
-        "40": {
-          "date": "2026-12-03",
-          "return_pct_adjusted": -21.4766,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        },
-        "5": {
-          "date": "2026-10-15",
-          "return_pct_adjusted": -13.913,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        }
-      }
+      "state": "PRICE_SOURCE_UNAVAILABLE",
+      "symbol": "IFX.DE"
     },
     {
       "baseline": {
@@ -251,72 +192,13 @@
       }
     },
     {
-      "baseline": {
-        "close": 264.25,
-        "date": "2026-10-08"
-      },
       "claim_id": "EXT-20261009-SIE.DE",
-      "currency": "EUR",
-      "external_target": 285,
-      "provider_success": "NOT_ASSESSABLE_NO_EXPLICIT_TARGET_DEADLINE",
       "publication_date": "2026-10-09",
+      "reason": "provider_failure_or_currency_unverified",
       "research_only": true,
       "scanner_comparison": "NO_VERIFIED_ASOF_SNAPSHOT",
-      "source_capture_class": "retrospective_source_recovery",
-      "symbol": "SIE.DE",
-      "target_deadline": null,
-      "windows": {
-        "1": {
-          "date": "2026-10-12",
-          "return_pct_adjusted": 4.3519,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        },
-        "10": {
-          "date": "2026-10-23",
-          "return_pct_adjusted": -2.8193,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        },
-        "20": {
-          "date": "2026-11-06",
-          "return_pct_adjusted": -0.2271,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        },
-        "40": {
-          "date": "2026-12-04",
-          "return_pct_adjusted": 1.3434,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": "2026-11-12",
-            "provider_success": null,
-            "seen": true
-          }
-        },
-        "5": {
-          "date": "2026-10-16",
-          "return_pct_adjusted": 2.4219,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        }
-      }
+      "state": "PRICE_SOURCE_UNAVAILABLE",
+      "symbol": "SIE.DE"
     },
     {
       "baseline": {
@@ -1012,118 +894,22 @@
       "symbol": "NOKIA.HE"
     },
     {
-      "baseline": {
-        "close": 28.93,
-        "date": "2026-10-22"
-      },
       "claim_id": "EXT-20261023-AIXA.DE",
-      "currency": "EUR",
-      "external_target": null,
-      "provider_success": "NOT_ASSESSABLE_NO_EXPLICIT_TARGET_DEADLINE",
       "publication_date": "2026-10-23",
+      "reason": "provider_failure_or_currency_unverified",
       "research_only": true,
       "scanner_comparison": "NOT_IN_VERIFIED_PRIOR_SCANNER",
-      "source_capture_class": "retrospective_source_recovery",
-      "symbol": "AIXA.DE",
-      "target_deadline": null,
-      "windows": {
-        "1": {
-          "date": "2026-10-26",
-          "return_pct_adjusted": 1.7629,
-          "state": "OBSERVED"
-        },
-        "10": {
-          "date": "2026-11-06",
-          "return_pct_adjusted": 5.1158,
-          "state": "OBSERVED"
-        },
-        "20": {
-          "date": "2026-11-20",
-          "return_pct_adjusted": 1.6937,
-          "state": "OBSERVED"
-        },
-        "40": {
-          "available_followup_sessions": 35,
-          "state": "NOT_YET_DUE"
-        },
-        "5": {
-          "date": "2026-10-30",
-          "return_pct_adjusted": 11.7871,
-          "state": "OBSERVED"
-        }
-      }
+      "state": "PRICE_SOURCE_UNAVAILABLE",
+      "symbol": "AIXA.DE"
     },
     {
-      "baseline": {
-        "close": 211.25,
-        "date": "2026-10-30"
-      },
       "claim_id": "EXT-20261102-SAP.DE",
-      "currency": "EUR",
-      "external_target": 216.65,
-      "provider_success": "NOT_ASSESSABLE_NO_EXPLICIT_TARGET_DEADLINE",
       "publication_date": "2026-11-02",
+      "reason": "provider_failure_or_currency_unverified",
       "research_only": true,
-      "scanner_comparison": {
-        "boundary": "not_a_retroactive_trade_decision_or_prediction",
-        "confidence": "75.6",
-        "opportunity": "54.72",
-        "published_at": "2026-11-01T19:32:07.637013+00:00",
-        "risk": "42.54",
-        "scanner_as_of": "2026-11-01",
-        "score": "16.7",
-        "snapshot_id": "85c1c8c5-b0de-4c6e-8b84-166c4911eb94",
-        "state": "PRIOR_SNAPSHOT_OBSERVED"
-      },
-      "source_capture_class": "retrospective_source_recovery",
-      "symbol": "SAP.DE",
-      "target_deadline": null,
-      "windows": {
-        "1": {
-          "date": "2026-11-03",
-          "return_pct_adjusted": -2.1775,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": null,
-            "provider_success": null,
-            "seen": false
-          }
-        },
-        "10": {
-          "date": "2026-11-16",
-          "return_pct_adjusted": 1.0177,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": "2026-11-05",
-            "provider_success": null,
-            "seen": true
-          }
-        },
-        "20": {
-          "date": "2026-11-30",
-          "return_pct_adjusted": -8.942,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": "2026-11-05",
-            "provider_success": null,
-            "seen": true
-          }
-        },
-        "40": {
-          "available_followup_sessions": 29,
-          "state": "NOT_YET_DUE"
-        },
-        "5": {
-          "date": "2026-11-09",
-          "return_pct_adjusted": 0.1893,
-          "state": "OBSERVED",
-          "target_touch": {
-            "first_date": "2026-11-05",
-            "provider_success": null,
-            "seen": true
-          }
-        }
-      }
+      "scanner_comparison": "NOT_IN_VERIFIED_PRIOR_SCANNER",
+      "state": "PRICE_SOURCE_UNAVAILABLE",
+      "symbol": "SAP.DE"
     },
     {
       "baseline": {
@@ -1167,7 +953,7 @@
           "state": "OBSERVED"
         },
         "40": {
-          "available_followup_sessions": 28,
+          "available_followup_sessions": 29,
           "state": "NOT_YET_DUE"
         },
         "5": {
@@ -1178,30 +964,30 @@
       }
     }
   ],
-  "generated_at": "2026-12-13T22:50:35.466513+00:00",
+  "generated_at": "2026-12-15T03:34:32.072980+00:00",
   "outcome_policy": "completed_sessions_strictly_after_publication_date",
   "price_digest_by_symbol": {
-    "AAPL": "6159e208e85f3457df4ac6e04ff878e3a0b5f55c82806b259e7bdfae5508fb1c",
-    "AIXA.DE": "f59b584a6faa20c49b4540fc782c4787f3f03c3ace2d1c1d426efecb496a8e9d",
-    "AMD": "f559656bc53f056ae9b075bc035561b94fcaa2cde4ea564d4f2851ee78f98a82",
-    "AMZN": "7ee91f5a51f89291ae9619e906fe7f5f655b481a3701e18a83f06e3ccc52e806",
-    "ANET": "b43289c9650e5a8b283509e8f8b98daf30153cd32d7116b86e1c1870fb4cc118",
-    "AVGO": "5db43c8d52d69ef60bd8e817af55d9a9a9f22eb61242deda636718f0c8902376",
-    "GOOGL": "20fbc20571b717a4eb1e89d1546a3e7753835ead4599452b80698bd012bc8b28",
-    "GS": "8b829e19928722731d1dfc7da224868581293c29d9a8854f09c73770394138b5",
-    "IFX.DE": "ccc364f38f491afd01aa6be995c755e553e67289a1260beca979fa773080be8f",
-    "JPM": "4d28ffaa39a7a01f7c3c559c3873722e1969985a4f35c73e569ab1400d40fbbe",
-    "LIN": "c44769f8f28b0c9dc8c4859725482703c3d5eacf60f10a66a757e23887209e3a",
-    "MSFT": "b28018f29852c5699dda42989c4c8ae37db12aa931ef0a8616176a8e78ab6c41",
-    "NVDA": "a40805550f09eb7a324585b4bb1fc46e89fde57b92c395c815c979bba1ce9f40",
-    "PEP": "7a68277171d4062cfe58d717fdf247fbd27683a75f62a3ac4b7e8a1ca0c92bbe",
-    "SAP.DE": "b0db62998e8fa48bef63546b05198a15b8b9c1399259123f4e52d7a0f3f9197f",
-    "SIE.DE": "491a781192088c795ec3f3583168051da12985406a363c6f95f091ab779082cf",
-    "TSLA": "69a17a4c175fbf8f21011e7993b7d938027222100ea05e71c5ff833fc25646e2"
+    "AAPL": "ef764bb3bd4ce1ae3c727292922649932032c59cee4c8e9389e52caaad04f246",
+    "AMD": "6ba7da1b579eae3793a59c6f1cb2c56681879d857f97d1c777bb044631458650",
+    "AMZN": "6cdfd34d7cdb4e7cce861e6ca1d2dc9d7ce0e6e59a23b314b82f0f41676b601b",
+    "ANET": "5b3b1c1fbe1e03a2216a65f1b7956bdc0fd57d026f370ecc1003c7fc2de92eef",
+    "AVGO": "14d7585cc75ebf109fec6806f41ac471f1c9e47f7c71a7afa9467f2a96c06547",
+    "GOOGL": "0e76aeb440282a03ecc8d136ecdd5775fbe2329c7050a6f3ec13fa441ac10de3",
+    "GS": "ee00ac58617722dc9b304e89263a9efebccf42564350269a71e6bb13c19d5ebf",
+    "JPM": "55ab63de0483c83f7766414139baf97e24f42c0bffdc87f4fa6d817bdd549f57",
+    "LIN": "65e240e80ba43ad6b916ad37b49396d9d1230d215f5bc20c6ed411031d4d6d51",
+    "MSFT": "516ea064b907ff748ed5efaf7b913cd0dcdb96bbaaaef9823491510e32d84a5f",
+    "NVDA": "cfb2e4feb1b093bfd324db94fa3f3dea6d53f627d8c0439a84182fe052573815",
+    "PEP": "fb2a0fa1679ac777c05233e962cd817f5dee983c6bd823d32d4636bf4101c9c1",
+    "TSLA": "31b9823f16acd7cb463d0baec5042ac3ea472de9a2d1693b1c8650e2facc75dc"
   },
   "provider_issues": {
     "1211.HK": "ValueError: provider_currency_mismatch",
-    "NOKIA.HE": "ValueError: provider_currency_mismatch"
+    "AIXA.DE": "ValueError: invalid_market_price",
+    "IFX.DE": "ValueError: invalid_market_price",
+    "NOKIA.HE": "ValueError: provider_currency_mismatch",
+    "SAP.DE": "ValueError: invalid_market_price",
+    "SIE.DE": "ValueError: invalid_market_price"
   },
   "provider_score_produced": false,
   "qm_changed": false,
