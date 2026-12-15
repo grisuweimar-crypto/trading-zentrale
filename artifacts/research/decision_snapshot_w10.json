@@ -19,42 +19,42 @@
     "private_position_data_persisted": false,
     "runtime_stage_available_from_is_recorded_not_supplied": true
   },
-  "pre_7a_frozen_at": "2026-12-14T07:38:02.878033+00:00",
+  "pre_7a_frozen_at": "2026-12-15T12:27:45.736379+00:00",
   "schema_version": "decision_snapshot_orchestration_w10_v1",
-  "sealed_at": "2026-12-14T07:47:51.262291+00:00",
-  "snapshot_as_of": "2026-12-14",
-  "snapshot_id": "2b58db40-9809-45ec-b295-64dd979ce2a3",
+  "sealed_at": "2026-12-15T12:37:37.539773+00:00",
+  "snapshot_as_of": "2026-12-15",
+  "snapshot_id": "9d8baae2-607d-457e-a5ae-320c93148965",
   "stages": {
     "final_7a": {
       "artifact_path": "/home/runner/work/trading-zentrale/trading-zentrale/artifacts/research/current_decision_packets_7a.json",
-      "artifact_sha256": "c4af02b3928bb11f0952bb6a5a40afa8f7422eeae976d0f7e85482af05d44faa",
+      "artifact_sha256": "a200773d39f9e2a1937866d682cc99dda968f1337adb9549022a019735125d16",
       "availability_source": "current_decision_packets_7a.as_of",
-      "available_from": "2026-12-14T07:38:15.202675+00:00",
+      "available_from": "2026-12-15T12:27:58.229770+00:00",
       "snapshot_identity_state": "verified",
       "status": "available"
     },
     "phase2_probability": {
       "artifact_path": "/home/runner/work/trading-zentrale/trading-zentrale/artifacts/research/probability_calibration_2.json",
-      "artifact_sha256": "cc9b062c2f21807936ebeb4e68407216a61e60f6d9f65a054da9cdd9e588dcef",
+      "artifact_sha256": "c7945e022370861b4ccaa9d71926cab247ef588be405eb11ecf7304772a18fc2",
       "availability_source": "git_commit_time",
-      "available_from": "2026-12-14T07:29:08+00:00",
+      "available_from": "2026-12-15T12:18:29+00:00",
       "snapshot_identity_state": "verified",
-      "source_commit": "d93ec902404b3662577762f4a06d774fea716725",
+      "source_commit": "de2a3ae34bf4d88fdd168a69a135d9017ca15d65",
       "status": "available"
     },
     "phase3_risk": {
       "artifact_path": "/home/runner/work/_temp/risk_vnext_3.json",
-      "artifact_sha256": "93e922fd09375529edac4dab28786a556cedb237968a16d9cbe96f849825a1b6",
+      "artifact_sha256": "2d79715a2915b1065feb764f9fde615ad4cfc5ae9b18a3c1eb073d987c180ff8",
       "availability_source": "w10_runtime_recorded_after_stage",
-      "available_from": "2026-12-14T07:37:56.318564+00:00",
+      "available_from": "2026-12-15T12:27:39.628552+00:00",
       "snapshot_identity_state": "verified",
       "status": "available"
     },
     "phase4_confidence": {
       "artifact_path": "/home/runner/work/_temp/confidence_vnext_research_4.json",
-      "artifact_sha256": "5d11dda174645d512d47b464ccea911fd0b07e1f4639a5c2aa9b8291415ea991",
+      "artifact_sha256": "c76c8ac6a9d893ec62615f91982d5a8a0209092921abc28c37909222632f3e97",
       "availability_source": "w10_runtime_recorded_after_stage",
-      "available_from": "2026-12-14T07:38:00.111382+00:00",
+      "available_from": "2026-12-15T12:27:43.144182+00:00",
       "snapshot_identity_state": "not_expressed_by_artifact",
       "status": "available"
     },
@@ -71,41 +71,41 @@
       "availability_source": null,
       "decision_effect": "none",
       "missing_is_neutral_evidence": false,
-      "resolved_at": "2026-12-14T07:38:02.492409+00:00",
+      "resolved_at": "2026-12-15T12:27:45.376907+00:00",
       "snapshot_identity_state": "not_applicable",
       "status": "not_supplied"
     },
     "phase7a_archive": {
       "artifact_path": "/home/runner/work/trading-zentrale/trading-zentrale/artifacts/research/decision_evidence_7a.jsonl.gz",
-      "artifact_sha256": "1c4910ca910b08bd9f8b97523a121d50d3f6e2989f4843861e366dff08814194",
+      "artifact_sha256": "8837d7a4ecdc5431cf9865dc955caf0e12a1088f68da6944473066368c20d2c9",
       "availability_source": "w10_runtime_recorded_after_archive_write",
-      "available_from": "2026-12-14T07:47:51.262291+00:00",
+      "available_from": "2026-12-15T12:37:37.539773+00:00",
       "snapshot_identity_state": "inherits_final_7a",
       "status": "available"
     },
     "scanner_daily_research": {
       "availability_source": "daily_research.generated_at",
-      "available_from": "2026-12-14T07:13:32.724390+00:00",
+      "available_from": "2026-12-15T12:00:22.866537+00:00",
       "scanner_input_provenance": {
-        "as_of": "2026-12-14",
-        "code_revision": "245d64b8e7e86898e33de154bf35570269cc323f",
+        "as_of": "2026-12-15",
+        "code_revision": "2d0638bc9c72261686cb1b042716fbf40ef9f039",
         "complete": true,
-        "content_hash": "79cdf18e0bddd3a3b2e50443d34d2d361894ebed5b1b1ccdcba49efe5664ed19",
-        "direct_scoring_input_sha256": "8d30187df76dd38e091c8fdcc8927de4e54154cbc0090bf07a843d0ec9c9aa68",
+        "content_hash": "a6af0752fd324cbe17a07558a26f2f955a436fc0008c2bf1031085225769ef90",
+        "direct_scoring_input_sha256": "d866a093bb220437f8b7e978d2afc84be5a5c7337d081affd418107187f2f4c5",
         "historical_backfill": false,
-        "latest_scanner_sha256": "e944744bfeb1a1ea7285d82ca02329d04d40d6d3a99a536745b65158c95e4cd5",
+        "latest_scanner_sha256": "e81021d40f9c0b4873afeda0641fbf86fb71c908ec700365d12a152973d53420",
         "path": "artifacts/research/scanner_input_provenance.json",
-        "run_id": "github-49232869865-1",
-        "scoring_universe_sha256": "8d30187df76dd38e091c8fdcc8927de4e54154cbc0090bf07a843d0ec9c9aa68",
-        "sha256": "377f96fd88f162599de102072ac15f8ef9e1fc9aa27d74bbca26052a9d8069ba",
-        "snapshot_id": "2b58db40-9809-45ec-b295-64dd979ce2a3",
-        "source_watchlist_full_sha256": "af9ccc67bd699625c4ce75ef6f3cdc53460fe9bee421587b1f7622455cd4ce1b",
-        "yahoo_provider_frame_sha256": "579a2ada3279c42d693732d033150437f5ea210b2f845a6e8a3f8cfe816c0faa"
+        "run_id": "github-49534384640-1",
+        "scoring_universe_sha256": "d866a093bb220437f8b7e978d2afc84be5a5c7337d081affd418107187f2f4c5",
+        "sha256": "3d9560c638d329da887b870feea6fe441f84430722134bb457ca6405ef7780e1",
+        "snapshot_id": "9d8baae2-607d-457e-a5ae-320c93148965",
+        "source_watchlist_full_sha256": "e6c09770a2daf2ae739a2d78322590becd513274226a719512814d4bc14e9847",
+        "yahoo_provider_frame_sha256": "fa30546e5b1c33b8d070d0ff13cc14e6f4ab7f87ee26c0235152f918f931f738"
       },
       "snapshot_identity_state": "verified",
       "status": "available"
     }
   },
-  "started_at": "2026-12-14T07:33:58.571150+00:00",
+  "started_at": "2026-12-15T12:23:47.744289+00:00",
   "status": "sealed"
 }
