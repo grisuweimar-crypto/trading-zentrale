@@ -1,13 +1,13 @@
 {
   "as_of": "2026-12-16",
-  "bound_at": "2026-12-16T22:37:31.021139+00:00",
+  "bound_at": "2026-12-16T23:36:15.561945+00:00",
   "boundaries": {
     "decision_semantics_changed": false,
     "historical_provenance_inferred": false,
     "scanner_values_changed": false,
     "scanner_weights_changed": false
   },
-  "content_hash": "14c8901a7555cd2f614056082246f214377de9b593640e50c516edbd42586b71",
+  "content_hash": "167760522f11a431ffd15ab1a83f1de8c013daebf1c504860d65f33638beb0b0",
   "coverage": {
     "direct_scoring_input_bound": true,
     "historical_backfill": false,
@@ -19,8 +19,8 @@
     "snapshot_identity_bound": true
   },
   "pre_run": {
-    "captured_at": "2026-12-16T22:36:30.358066+00:00",
-    "code_revision": "35768146ae77536117f92cf0d360560d61e83c30",
+    "captured_at": "2026-12-16T23:34:56.526559+00:00",
+    "code_revision": "653d9eee6c9b9f4c150b68b04d15a1f0b9b6be92",
     "historical_backfill": false,
     "inputs": [
       {
@@ -28,8 +28,8 @@
         "path": "artifacts/watchlist/watchlist.csv",
         "required": true,
         "role": "persistent_watchlist_state",
-        "sha256": "03b064f933e956aa8f879b02f345179f7c9d0e2f372eb7ffd886cdaf13a76f70",
-        "size_bytes": 258538
+        "sha256": "90c9aeace9dbceb0e90469e5c93c62fc1c82692811ee004281f132acdd2cbb58",
+        "size_bytes": 258771
       },
       {
         "exists": true,
@@ -56,7 +56,7 @@
         "size_bytes": null
       }
     ],
-    "run_id": "github-49922105762-1",
+    "run_id": "github-49932510008-1",
     "runtime_intent": {
       "scanner_fetch_yahoo": "1"
     },
@@ -65,23 +65,23 @@
     "schema_version": "scanner_pre_run_provenance_v1",
     "selected_watchlist_input": "artifacts/watchlist/watchlist.csv"
   },
-  "run_id": "github-49922105762-1",
+  "run_id": "github-49932510008-1",
   "runtime": {
-    "captured_at": "2026-12-16T22:36:34.087478+00:00",
-    "code_revision": "35768146ae77536117f92cf0d360560d61e83c30",
+    "captured_at": "2026-12-16T23:35:01.292686+00:00",
+    "code_revision": "653d9eee6c9b9f4c150b68b04d15a1f0b9b6be92",
     "historical_backfill": false,
-    "run_id": "github-49922105762-1",
+    "run_id": "github-49932510008-1",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7",
     "schema_version": "scanner_runtime_provenance_v1",
     "scoring_rows_input": {
       "path": "artifacts/watchlist/watchlist_full_raw.csv",
-      "sha256": "90c9aeace9dbceb0e90469e5c93c62fc1c82692811ee004281f132acdd2cbb58",
+      "sha256": "95de96c72f634ff8aab98f65eafd41cf9e83e0831e148cca7ef6dcfab82a0828",
       "size_bytes": 258771
     },
     "selected_scoring_universe": {
       "path": "artifacts/watchlist/watchlist.csv",
-      "sha256": "90c9aeace9dbceb0e90469e5c93c62fc1c82692811ee004281f132acdd2cbb58",
+      "sha256": "95de96c72f634ff8aab98f65eafd41cf9e83e0831e148cca7ef6dcfab82a0828",
       "size_bytes": 258771
     },
     "yahoo_enrichment": {
@@ -104,14 +104,14 @@
   },
   "scanner_output": {
     "latest_scanner_path": "artifacts/research/latest_scanner.csv",
-    "latest_scanner_sha256": "4acdaa42e489840610894156122a37ddcbfeabc28208a82318fba5da0de9a00b",
+    "latest_scanner_sha256": "a48f18918a9ec1a9d3a7c871e4c59425aa8fe9f58d17f8de1a32959e21e2cad6",
     "source_file": "artifacts/watchlist/watchlist_full.csv",
-    "source_sha256": "70c33d741df14581f44e5c61310585163d9f0d300d8b6a1721d1ab4114001ff1"
+    "source_sha256": "b8ba298f9cb40be397477a990486a08ca082fa77b914d8810f7f9a1766367d79"
   },
   "schema_version": "scanner_input_provenance_v1",
-  "snapshot_id": "6060f02c-6f40-4f52-9ed6-97264b6355b1",
+  "snapshot_id": "d22e0c86-3697-405d-8a4a-e0522cc8682b",
   "transform_identity": {
-    "code_revision": "35768146ae77536117f92cf0d360560d61e83c30",
+    "code_revision": "653d9eee6c9b9f4c150b68b04d15a1f0b9b6be92",
     "scanner_build": "2026-02-13",
     "scanner_version": "0.0.1-v7"
   }
